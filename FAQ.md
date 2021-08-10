@@ -4,6 +4,12 @@
 
 Check dropProject.properties.
 
+**When importing an assignment, I received an error about the ```max_allowed_packet''' variable. How can I change its value?**
+
+Go to MySQL's configuration file (my.ini on Windows; or ~/.my.conf on Linux) and search for the variable in the [mysqld] section.
+
+After identifying the line, you should increase the value to a value that accommodates your importation needs.
+
 **How to get coverage metrics for student unit testes?**
 
 Add the following lines to your pom.xml:
