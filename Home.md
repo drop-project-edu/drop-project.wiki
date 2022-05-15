@@ -16,7 +16,7 @@ The interesting thing is that assignments are just regular maven projects (in Ja
 |--------- ...      (junit tests that will validate students' submissions)
 </pre>
 
-Users with the TEACHER role will be able to create an assignment by connecting DP with its repository and filling some information. You can see an example in https://github.com/palves-ulht/sampleJavaAssignment
+Users with the TEACHER role will be able to create an assignment by connecting DP with its repository and filling some information. Here's two examples: https://github.com/drop-project-edu/sampleJavaAssignment and https://github.com/drop-project-edu/sampleKotlinAssignment.
 
 The good thing is that you can code and test the assignments in your IDE, without using DP. After you finished, just connect DP to your repository. If you make further changes, just refresh the assignment in DP.
 
