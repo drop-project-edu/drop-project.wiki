@@ -15,12 +15,20 @@ You can easily change/add users by providing a users.csv, accessible through the
 
 ## oauth2 authentication
 
-This authentication scheme allows you to redirect your users (students, teachers) to an external authentication provider that is compliant with oauth2 such as github, facebook or twitter. To activate this scheme, just launch the server with `-Dspring.profiles.active=oauth2` but first you have to setup some properties in drop-project.properties. Here's an example for github:
+This authentication scheme allows you to redirect your users (students, teachers) to an external authentication provider that is compliant with oauth2 such as github, facebook or twitter. To activate this scheme, just launch the server with `-Dspring.profiles.active=oauth2` but first you have to setup some properties in drop-project-oauth2.properties. Here's an example for github:
 
     spring.security.oauth2.client.registration.github.client-id=xxx
     spring.security.oauth2.client.registration.github.client-secret=xxxxx`
 
 These properties are documented in the official documentation page for Spring Security Oauth2 (see https://docs.spring.io/spring-security-oauth2-boot/docs/current/reference/htmlsingle/#common-application-properties)
+
+To get the client id and client secret you must register an oauth application in github:
+* Go to https://github.com/settings/developers > New OAuth App
+* Enter the following information
+  * Application name: Drop Project
+  * Homepage URL: http://localhost:8080 (replace with the server where you installed)
+  * Authorization callback URL: http://localhost:8080/login/oauth2/code/github (replace with the server where you installed)
+* Github will then generate a client id and a client secret
 
 Since oauth2 doesn't provide information about the roles of each user, you can provide a classpath accessible oauth-roles.csv with the following format:
      
