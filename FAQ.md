@@ -2,7 +2,7 @@
 
 **How do I change the max upload file size?**
 
-Check dropProject.properties.
+Check drop-project.properties.
 
 **When importing an assignment, I received an error about the ```max_allowed_packet''' variable. How can I change its value?**
 
@@ -52,3 +52,21 @@ Add the following lines to your pom.xml:
     </executions>
 </plugin>
 ```
+
+**How do I connect Drop Project with a MySQL database without using the docker image?**
+
+* Open a MySQL client and create a database and corresponding user for drop project. Example for a 'dp' user with 'dp123' password:
+```
+create database dp;
+
+create user 'dp'@'localhost' identified by 'dp123';
+
+grant all privileges on dp.* to 'dp'@'localhost';
+```
+* Copy `src/main/resources/drop-project-mysql.properties` to `src/main/resources/config`. This file will override the default values. Fill in the properties with appropriate values in the newly created file:
+  * `spring.datasource.url`
+  * `spring.datasource.username`
+  * `spring.datasource.password`
+
+* Run the application with the ´mysql' spring profile. To activate this scheme, just launch the server with `-Dspring.profiles.active=mysql`. If you are executing the application from Intellij, just fill in the active profile in the run configuration dialog as depicted here:
+![CleanShot 2023-02-11 at 10 37 09](https://user-images.githubusercontent.com/10359239/218253660-f813a9a7-47e4-4a9f-8a21-7172fb6ad6a7.png)
